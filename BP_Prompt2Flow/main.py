@@ -127,6 +127,19 @@ class ReviewOption(BaseModel):
     clarification: str
 
 
+class RefinePromptRequest(BaseModel):
+    """The user's answer to an AI question; it is worked into the description in place."""
+    prompt: str = Field(..., min_length=1, max_length=12000)
+    question: str = Field(..., min_length=1, max_length=1000)
+    answer: str = Field(..., min_length=1, max_length=2000)
+    target: str = ""
+
+
+class RefinePromptResponse(BaseModel):
+    prompt: str                            # the description with the answer worked in
+    changed: bool = False
+
+
 class ReviewQuestion(BaseModel):
     question: str
     options: List[ReviewOption] = []
@@ -1523,9 +1536,10 @@ Review rules:
    Never ask about resources or documents. Priority: unclear steps first (in order), then trigger, outcome, roles.
    At most 3 questions, one per target.
    Do NOT ask anything else: no questions about time, duration, costs, frequency, volumes, exceptions or details the description does not mention,
-   IT systems beyond what a step needs, improvements, or anything a "Clarification:" line has already answered. If everything is clear, return an empty list.
+   IT systems beyond what a step needs, improvements, or anything the description already answers. If everything is clear, return an empty list.
    Give 2–3 options for each question, taken from the roles, activities and documents the description already contains (do not invent new ones);
-   "clarification" is a full sentence that gets appended to the description, written in the same language as the description."""
+   "clarification" is a full sentence stating the answer, written in the same language as the description
+   (it is later worked into the matching place of the description)."""
 
     # groq_json waits and retries once on a short Groq rate limit; low reasoning effort keeps the review fast
     review = groq_json(review_instructions, prompt, max_tokens=3000, temperature=0.2, reasoning_effort="low")
@@ -1554,6 +1568,80 @@ Review rules:
             status_code=502,
             detail=f"Groq API returned an invalid response: {str(exc)[:160]}",
         ) from exc
+
+
+def _find_fragment(text: str, fragment: str):
+    """(start, end) of a verbatim fragment in the text; whitespace may differ. None if it is not there."""
+    start = text.find(fragment)
+    if start >= 0:
+        return start, start + len(fragment)
+    words = fragment.split()
+    if not words:
+        return None
+    match = re.search(r"\s+".join(re.escape(word) for word in words), text)
+    return (match.start(), match.end()) if match else None
+
+
+@app.post("/refine-prompt", response_model=RefinePromptResponse)
+def refine_prompt(input: RefinePromptRequest) -> RefinePromptResponse:
+    """Works the answer to an AI question into the description with a minimal in-place edit:
+    the AI only names which fragments to replace, the replacement itself is done here, so the rest stays word for word."""
+    prompt = input.prompt
+    instructions = """You refine a business process description with the user's answer to a clarifying question.
+Return only one JSON object:
+{
+  "edits": [
+    {"find": "an exact fragment copied from the description", "replace": "the same fragment rewritten so it contains the answer"}
+  ]
+}
+
+Rules:
+1. Make the SMALLEST possible change. Do not rewrite, reorder, shorten, translate or correct anything the answer does not concern.
+2. "find" must be copied character for character from the description (a phrase or one sentence, as short as possible, but unique in the text).
+   "replace" is that fragment with the answer worked into it; keep the rest of the fragment word for word.
+   Never remove information: everything the "find" fragment says must still be said in "replace".
+3. Put the information where it belongs:
+   - who performs a step -> into that step's sentence (e.g. "2. The invoice is checked." -> "2. The accountant checks the invoice.");
+   - what happens in an undescribed case of a decision -> into that decision's step (e.g. "...; otherwise the request is returned to the employee.");
+   - what starts the process -> into the overview / opening sentence (e.g. "The process starts when a customer submits an order.");
+   - how the process ends / its result -> into the overview or the last step;
+   - roles in general -> into the steps they perform.
+   To add a new sentence, use as "find" the sentence it should follow (or precede) and return that sentence together with the new one.
+4. Never add a "Clarification:" line and never append the answer at the end of the text unless it is really about the last step or the end of the process.
+5. Write in the same language as the description, keep its style, numbering and line breaks. Do not invent anything beyond the answer.
+6. Usually one edit is enough; use at most 3 edits (e.g. when the same role performs several steps)."""
+    user = f"Description:\n<<<\n{prompt}\n>>>\n\nQuestion ({input.target or 'general'}): {input.question}\nUser's answer: {input.answer}"
+
+    def words(text: str) -> set:
+        return set(re.findall(r"\w{3,}", text.lower()))
+
+    spans, feedback = [], ""
+    for _ in range(2):  # one retry when an edit does not match the text or drops what the fragment said
+        result = groq_json(instructions, user + feedback, max_tokens=2000, temperature=0.0, reasoning_effort="low")
+        spans, problems = [], []
+        for edit in (result.get("edits") or [])[:3]:
+            if not isinstance(edit, dict) or not str(edit.get("find") or "").strip() or edit.get("replace") is None:
+                continue
+            find, replace = str(edit["find"]), str(edit["replace"])
+            span = _find_fragment(prompt, find)
+            if not span:
+                problems.append(f'"{find}" is not in the description')
+                continue
+            kept = words(prompt[span[0]:span[1]])
+            if kept and len(kept & words(replace)) / len(kept) < 0.5:
+                problems.append(f'"{find}" was replaced instead of refined – keep what it says')
+                continue
+            if all(span[1] <= s or span[0] >= e for s, e, _ in spans):
+                spans.append((span[0], span[1], replace))
+        if spans and not problems:
+            break
+        feedback = "\n\nYour previous edits were wrong: " + "; ".join(problems or ["no usable edit"]) + ". Return corrected edits."
+    if not spans:
+        raise HTTPException(status_code=502, detail="The AI could not place the answer in the description. Try again or edit the text yourself.")
+    refined = prompt
+    for start, end, replace in sorted(spans, reverse=True):
+        refined = refined[:start] + replace + refined[end:]
+    return RefinePromptResponse(prompt=refined, changed=refined != prompt)
 
 
 EDIT_ASPECTS = {  # review flag -> suggestion when it fails

@@ -271,8 +271,8 @@ Precondition: The user is writing a description on the "Create process" tab; AI 
 Minimal Guarantees: The user's text is never changed without the user's action; if the
     review fails, the user can still generate the diagram.
 Success Guarantees: The user sees which parts/steps are understood, what is missing and
-    whether the number of steps fits the chosen range; chosen clarifications are appended
-    to the description.
+    whether the number of steps fits the chosen range; a chosen answer is worked into the
+    matching place of the description with a minimal edit, the rest of the text unchanged.
 Trigger: The user pauses typing (debounce).
 
 Main Success Scenario:
@@ -285,9 +285,15 @@ Main Success Scenario:
        (e.g. who performs it, what happens if a condition is not met).
     6. System checks whether the number of steps lies within the min - max range.
     7. System shows the review result and up to three clarifying questions with answer options.
-    8. User chooses an answer.
-    9. System appends the answer to the description as a "Clarification:" line.
-    10. User continues with diagram generation (UC-02).
+    8. User chooses an answer or types their own.
+    9. System locks the description and sends it with the question and the answer to the
+       AI Service.
+    10. AI Service names the fragment of the description the answer belongs to (e.g. the
+        step's sentence for a role, the opening sentence for the triggering event) and its
+        refined wording.
+    11. System replaces only that fragment, keeps the rest of the text word for word,
+        selects the changed part in the text and offers Undo.
+    12. User continues with diagram generation (UC-02).
 
 Extensions:
     3a. Overview or numbered steps missing: System asks the user to add the missing part.
@@ -295,6 +301,10 @@ Extensions:
     7a. Description is complete: System shows no questions, only confirmation.
     8a. User ignores the questions: User may still generate the diagram.
     2a. AI Service unavailable: System hides the review and shows a warning.
+    10a. The AI cannot place the answer in the text (fragment not found, or it would drop
+         what the fragment said): System asks the AI once more; if it fails again, the text
+         stays unchanged, the question stays open and a warning is shown.
+    11a. User clicks Undo before editing further: System restores the previous text.
 
 
 ---------------------------------------------------------------------

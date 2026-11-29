@@ -300,7 +300,7 @@ Actors: Client, Developer`;
 
 const GUIDE_STEPS = [
   { icon: Icons.Edit, title: 'Describe', text: <>Write the process on the <em>Create process</em> tab. <em>Steps</em> sets the min–max number of activities; <em>Estimate time and cost</em> adds KPIs.</> },
-  { icon: Icons.Text, title: 'Read the feedback', text: <>The AI marks what is present and which steps it understood. <em>AI questions</em> are optional; an answer is added as “Clarification: …”.</> },
+  { icon: Icons.Text, title: 'Read the feedback', text: <>The AI marks what is present and which steps it understood. <em>AI questions</em> are optional; the AI works your answer into the matching part of the description (Undo reverts it).</> },
   { icon: Icons.Generate, title: 'Create', text: <><em>Create diagram</em> or Ctrl+Enter. Start and end nodes are added; every role gets a swimlane.</> },
   { icon: Icons.Check, title: 'Check', text: <>The linter marks unreachable steps and dead ends. <em>Match</em> shows how well the diagram covers the description.</> },
   { icon: Icons.Align, title: 'Edit', text: <>By hand in the toolbar, or with the Copilot on the <em>Manage diagram</em> tab.</> },
@@ -805,6 +805,26 @@ async function reviewPromptWithAI(prompt, signal) {
   return data;
 }
 
+async function refinePromptWithAI(prompt, question, answer, target) {
+  const response = await fetch(`${API}/refine-prompt`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt, question, answer, target }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.detail || `Refining the description failed (${response.status})`);
+  return data;
+}
+
+// The changed part of a text as [start, end) in the new text (common prefix and suffix are skipped)
+function changedRange(before, after) {
+  let start = 0;
+  while (start < before.length && start < after.length && before[start] === after[start]) start += 1;
+  let end = 0;
+  while (end < before.length - start && end < after.length - start && before[before.length - 1 - end] === after[after.length - 1 - end]) end += 1;
+  return [start, after.length - end];
+}
+
 async function reviewEditWithAI(instruction, currentModel, signal) {
   const response = await fetch(`${API}/review-edit`, {
     method: 'POST',
@@ -843,6 +863,9 @@ function App() {
   const [promptText, setPromptText] = useState('');
   const [promptReview, setPromptReview] = useState(null);
   const [answeredQuestions, setAnsweredQuestions] = useState([]);
+  // An answer being worked into the description (the text is read-only meanwhile) and the last change, for Undo
+  const [refining, setRefining] = useState({ key: null, error: '', errorKey: null });
+  const [lastRefine, setLastRefine] = useState(null);
   const [promptReviewStatus, setPromptReviewStatus] = useState('idle');
   const [promptReviewError, setPromptReviewError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -2571,7 +2594,8 @@ function App() {
   const editChanges = editReview?.changes || [];
   const isAdviceBusy = composerMode === 'create' ? promptReviewStatus === 'loading' : editReviewStatus === 'loading';
 
-  // ── AI questions about the description: the answer is appended as "Clarification: …" (the step range changes directly) ──
+  // ── AI questions about the description: the AI works the answer into the matching place of the description
+  // (a minimal in-place edit that can be undone); the step range changes directly ──
   const rangeQuestion = (() => {
     const count = promptReview?.activity_count || 0;
     const min = parseInt(minNodes, 10);
@@ -2594,16 +2618,42 @@ function App() {
       : [])
     .filter((q) => q && q.options?.length && !answeredQuestions.includes(q.key));
   const dismissAiQuestion = (key) => setAnsweredQuestions((prev) => [...prev, key]);
-  const answerAiQuestion = (question, option) => {
+  const answerAiQuestion = async (question, option) => {
     if (option.apply) option.apply();
     else if (composerMode === 'manage') {
       // An instruction is short: the chosen answer simply becomes part of it
       setCopilotPrompt((prev) => `${prev.trimEnd()}${/[.!?]$/.test(prev.trimEnd()) ? '' : '.'} ${option.clarification}`);
     } else {
-      setPromptText((prev) => `${prev.trimEnd()}\nClarification: ${option.clarification}`);
+      if (refining.key) return;
+      const before = promptText;
+      setRefining({ key: question.key, error: '', errorKey: null });
+      try {
+        const result = await refinePromptWithAI(before, question.question, option.clarification, question.target || '');
+        setRefining({ key: null, error: '', errorKey: null });
+        if (!result.changed) return;
+        setPromptText(result.prompt);
+        setLastRefine({ before, after: result.prompt });
+        // Select the rewritten part so the user sees what changed
+        const [start, end] = changedRange(before, result.prompt);
+        requestAnimationFrame(() => {
+          const input = assistantInputRef.current;
+          if (!input) return;
+          input.focus();
+          input.setSelectionRange(start, end);
+        });
+      } catch (error) {
+        setRefining({ key: null, error: error.message, errorKey: question.key });
+        return;
+      }
     }
     dismissAiQuestion(question.key);
   };
+  const undoRefine = () => {
+    if (!lastRefine || promptText !== lastRefine.after) return;
+    setPromptText(lastRefine.before);
+    setLastRefine(null);
+  };
+  const canUndoRefine = composerMode === 'create' && Boolean(lastRefine) && promptText === lastRefine.after;
   const stepChecks = promptReview?.step_checks || [];
   const clearStepCount = stepChecks.filter((step) => step.clear).length;
   const createDisabled = isLoading || !promptText.trim() || !minNodes || !maxNodes;
@@ -2681,20 +2731,25 @@ function App() {
                   <span className="p2f-kbd-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> send · <kbd>Esc</kbd> collapse</span>
                 </div>
 
+                {canUndoRefine && <div className="p2f-questions">
+                  <div className="p2f-questions__title">Description updated with your answer<span>the change is selected in the text</span><button type="button" className="p2f-advice__action" onClick={undoRefine}>Undo</button></div>
+                </div>}
                 {aiQuestions.length > 0 && <div className="p2f-questions">
-                  <div className="p2f-questions__title">AI questions<span>optional · the answer is added to the {composerMode === 'manage' ? 'instruction' : 'description'}</span></div>
+                  <div className="p2f-questions__title">AI questions<span>optional · {composerMode === 'manage' ? 'the answer is added to the instruction' : 'the AI rewrites the matching part of the description'}</span></div>
                   {aiQuestions.map((q) => <div key={q.key} className="p2f-question">
                     <div className="p2f-question__head">
                       <div className="p2f-question__text">{q.target_label && <span className="p2f-question__target">{q.target_label}</span>}{q.question}</div>
-                      <button type="button" className="p2f-question__skip" onClick={() => dismissAiQuestion(q.key)}>Skip</button>
+                      <button type="button" className="p2f-question__skip" onClick={() => dismissAiQuestion(q.key)} disabled={Boolean(refining.key)}>Skip</button>
                     </div>
                     <div className="p2f-question__options">
-                      {q.options.map((option) => <button type="button" key={option.label} className="p2f-question__option" title={option.clarification} onClick={() => answerAiQuestion(q, option)}>{option.label}</button>)}
-                      {!q.isRange && <form className="p2f-question__free" onSubmit={(event) => { event.preventDefault(); const value = event.currentTarget.elements.answer.value.trim(); if (value) answerAiQuestion(q, { clarification: `${q.question} ${value}` }); }}>
-                        <input name="answer" className="p2f-question__input" placeholder="Other answer…" aria-label={`Your own answer: ${q.question}`} />
-                        <button type="submit" className="p2f-question__send" aria-label="Add the answer to the description"><Icons.Check /></button>
+                      {q.options.map((option) => <button type="button" key={option.label} className="p2f-question__option" title={option.clarification} disabled={Boolean(refining.key)} onClick={() => answerAiQuestion(q, option)}>{option.label}</button>)}
+                      {!q.isRange && <form className="p2f-question__free" onSubmit={(event) => { event.preventDefault(); const value = event.currentTarget.elements.answer.value.trim(); if (value) answerAiQuestion(q, { clarification: composerMode === 'manage' ? `${q.question} ${value}` : value }); }}>
+                        <input name="answer" className="p2f-question__input" placeholder="Other answer…" aria-label={`Your own answer: ${q.question}`} disabled={Boolean(refining.key)} />
+                        <button type="submit" className="p2f-question__send" aria-label="Add the answer to the description" disabled={Boolean(refining.key)}><Icons.Check /></button>
                       </form>}
                     </div>
+                    {refining.key === q.key && <div className="p2f-advice__status"><span className="p2f-spinner" aria-hidden="true" /> Updating the description…</div>}
+                    {refining.errorKey === q.key && refining.error && <div className="p2f-review__note is-warn">{refining.error}</div>}
                   </div>)}
                 </div>}
 
@@ -2768,7 +2823,7 @@ function App() {
 
           {composerMode === 'create' ? <form className="p2f-composer__form" onSubmit={(event) => { event.preventDefault(); loadModel(); }}>
             <label className="p2f-composer__mode" htmlFor="p2f-assistant-input">New process</label>
-            <textarea id="p2f-assistant-input" ref={assistantInputRef} className="p2f-composer__input" rows={1} value={promptText} onKeyDown={submitOnModEnter} onChange={(event) => setPromptText(event.target.value)} placeholder={isComposerCollapsed ? 'Describe the process you want to model…' : DESCRIPTION_EXAMPLE} />
+            <textarea id="p2f-assistant-input" ref={assistantInputRef} className="p2f-composer__input" rows={1} value={promptText} readOnly={Boolean(refining.key)} aria-busy={Boolean(refining.key)} onKeyDown={submitOnModEnter} onChange={(event) => setPromptText(event.target.value)} placeholder={isComposerCollapsed ? 'Describe the process you want to model…' : DESCRIPTION_EXAMPLE} />
             <div className="p2f-composer__options">
               <label className="p2f-option">Steps <input type="number" min="1" className="p2f-num" value={minNodes} onChange={(event) => setMinNodes(event.target.value)} aria-label="Minimum number of steps" /><span aria-hidden="true">–</span><input type="number" min="2" className="p2f-num" value={maxNodes} onChange={(event) => setMaxNodes(event.target.value)} aria-label="Maximum number of steps" /></label>
               <label className="p2f-option p2f-option--check"><input type="checkbox" checked={includeKpi} onChange={(event) => setIncludeKpi(event.target.checked)} /> Estimate time and cost</label>
