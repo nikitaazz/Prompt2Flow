@@ -1,0 +1,168 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "label": "Order received",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t1",
+      "type": "task",
+      "label": "Receive order",
+      "actor": "System",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t2",
+      "type": "task",
+      "label": "Check stock",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "g1",
+      "type": "gateway",
+      "label": "Stock available?",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t3",
+      "type": "task",
+      "label": "Inform customer and cancel order",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "endCancel",
+      "type": "endEvent",
+      "label": "Order cancelled",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t4",
+      "type": "task",
+      "label": "Confirm payment",
+      "actor": "Accountant",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t5",
+      "type": "task",
+      "label": "Pack items",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t6",
+      "type": "task",
+      "label": "Print shipping label",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t7",
+      "type": "task",
+      "label": "Hand package to courier",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t8",
+      "type": "task",
+      "label": "Courier delivers package and obtains signature",
+      "actor": "Courier",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "endDelivered",
+      "type": "endEvent",
+      "label": "Delivery completed",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "t1",
+      "label": null
+    },
+    {
+      "id": "e2",
+      "source": "t1",
+      "target": "t2",
+      "label": null
+    },
+    {
+      "id": "e3",
+      "source": "t2",
+      "target": "g1",
+      "label": null
+    },
+    {
+      "id": "e4",
+      "source": "g1",
+      "target": "t4",
+      "label": "Yes"
+    },
+    {
+      "id": "e5",
+      "source": "g1",
+      "target": "t3",
+      "label": "No"
+    },
+    {
+      "id": "e6",
+      "source": "t3",
+      "target": "endCancel",
+      "label": null
+    },
+    {
+      "id": "e7",
+      "source": "t4",
+      "target": "t5",
+      "label": null
+    },
+    {
+      "id": "e8",
+      "source": "t5",
+      "target": "t6",
+      "label": null
+    },
+    {
+      "id": "e9",
+      "source": "t6",
+      "target": "t7",
+      "label": null
+    },
+    {
+      "id": "e10",
+      "source": "t7",
+      "target": "t8",
+      "label": null
+    },
+    {
+      "id": "e11",
+      "source": "t8",
+      "target": "endDelivered",
+      "label": null
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "label": "Start cooking process",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n1",
+      "type": "task",
+      "label": "Gather equipment",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n2",
+      "type": "task",
+      "label": "Gather ingredients",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n3",
+      "type": "task",
+      "label": "Crack eggs, add sugar and vanilla",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n4",
+      "type": "task",
+      "label": "Heat half‑glass milk, add sugar and yeast, let rest 10 min",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n5",
+      "type": "task",
+      "label": "Heat remaining milk and pour into bowl",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n6",
+      "type": "task",
+      "label": "Add milk‑yeast mixture to bowl",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n7",
+      "type": "task",
+      "label": "Add pinch of salt",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n8",
+      "type": "task",
+      "label": "Measure and sift flour",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n9",
+      "type": "task",
+      "label": "Gradually mix flour into dough",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n10",
+      "type": "task",
+      "label": "Measure butter and add",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n11",
+      "type": "task",
+      "label": "Knead dough until it stops sticking to hands",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n12",
+      "type": "task",
+      "label": "Cover dough with towel and rest 1 hour",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n13",
+      "type": "task",
+      "label": "Prepare apricots (cut in half, remove pits)",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n14",
+      "type": "task",
+      "label": "Wait for dough to rise",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n15",
+      "type": "task",
+      "label": "Divide dough into individual portions",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n16",
+      "type": "task",
+      "label": "Place apricot and a teaspoon of sugar inside dough piece",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n17",
+      "type": "task",
+      "label": "Wrap dough piece",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n18",
+      "type": "task",
+      "label": "Cover baking tray with parchment and preheat oven to 180 °C",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n19",
+      "type": "task",
+      "label": "Place pies on baking tray",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n20",
+      "type": "task",
+      "label": "Separate egg yolk, brush pies with yolk",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "n21",
+      "type": "task",
+      "label": "Bake pies 20‑40 min until golden brown",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "end",
+      "type": "endEvent",
+      "label": "Outcome: baked pies",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "n1",
+      "label": null
+    },
+    {
+      "id": "e2",
+      "source": "n1",
+      "target": "n2",
+      "label": null
+    },
+    {
+      "id": "e3",
+      "source": "n2",
+      "target": "n3",
+      "label": null
+    },
+    {
+      "id": "e4",
+      "source": "n3",
+      "target": "n4",
+      "label": null
+    },
+    {
+      "id": "e5",
+      "source": "n4",
+      "target": "n5",
+      "label": null
+    },
+    {
+      "id": "e6",
+      "source": "n5",
+      "target": "n6",
+      "label": null
+    },
+    {
+      "id": "e7",
+      "source": "n6",
+      "target": "n7",
+      "label": null
+    },
+    {
+      "id": "e8",
+      "source": "n7",
+      "target": "n8",
+      "label": null
+    },
+    {
+      "id": "e9",
+      "source": "n8",
+      "target": "n9",
+      "label": null
+    },
+    {
+      "id": "e10",
+      "source": "n9",
+      "target": "n10",
+      "label": null
+    },
+    {
+      "id": "e11",
+      "source": "n10",
+      "target": "n11",
+      "label": null
+    },
+    {
+      "id": "e12",
+      "source": "n11",
+      "target": "n12",
+      "label": null
+    },
+    {
+      "id": "e13",
+      "source": "n12",
+      "target": "n13",
+      "label": null
+    },
+    {
+      "id": "e14",
+      "source": "n13",
+      "target": "n14",
+      "label": null
+    },
+    {
+      "id": "e15",
+      "source": "n14",
+      "target": "n15",
+      "label": null
+    },
+    {
+      "id": "e16",
+      "source": "n15",
+      "target": "n16",
+      "label": null
+    },
+    {
+      "id": "e17",
+      "source": "n16",
+      "target": "n17",
+      "label": null
+    },
+    {
+      "id": "e18",
+      "source": "n17",
+      "target": "n18",
+      "label": null
+    },
+    {
+      "id": "e19",
+      "source": "n18",
+      "target": "n19",
+      "label": null
+    },
+    {
+      "id": "e20",
+      "source": "n19",
+      "target": "n20",
+      "label": null
+    },
+    {
+      "id": "e21",
+      "source": "n20",
+      "target": "n21",
+      "label": null
+    },
+    {
+      "id": "e22",
+      "source": "n21",
+      "target": "end",
+      "label": null
+    }
+  ]
+}

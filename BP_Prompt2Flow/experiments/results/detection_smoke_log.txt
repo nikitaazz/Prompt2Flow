@@ -1,0 +1,30 @@
+[feature_deployment] minus_branch: not applicable to this diagram
+[feature_deployment] full         nvidia run 1: score  86  worsened 0 []
+[feature_deployment] minus_step   nvidia run 1: score  55  worsened 10 ['actor', 'order', 'outcome', 'step']
+[feature_deployment] minus_step   nvidia corrected run 1: score  91
+[feature_deployment] minus_role   nvidia run 1: score  69  worsened 10 ['actor', 'order', 'step']
+[feature_deployment] minus_role   nvidia corrected run 1: score  87
+[feature_deployment] wrong_role   nvidia run 1: score  75  worsened 8 ['actor', 'order', 'step']
+[feature_deployment] wrong_role   nvidia corrected run 1: score  89
+[feature_deployment] swap_order   nvidia run 1: score  86  worsened 2 ['order']
+[feature_deployment] swap_order   nvidia corrected run 1: score  85
+
+## Detection of introduced errors
+
+| Case | Evaluator | Variant | Introduced error | Score (full → variant) | Runs with a lowered requirement | … of the expected category |
+|---|---|---|---|---|---|---|
+| feature_deployment | nvidia | minus_step | step "Merge branch, deploy to production, remove branch, notify client" | 86 → 55 | 1/1 | 1/1 |
+| feature_deployment | nvidia | minus_role | role "Developer" of "Merge branch, deploy to production, remove branch, notify client" | 86 → 69 | 1/1 | 1/1 |
+| feature_deployment | nvidia | wrong_role | role "Developer" of "Merge branch, deploy to production, remove branch, notify client" replaced by "Client" | 86 → 75 | 1/1 | 1/1 |
+| feature_deployment | nvidia | swap_order | "Client tests feature" now before "Push to staging and notify client" | 86 → 86 | 1/1 | 1/1 |
+
+## Correction with the Copilot
+
+| Case | Evaluator | Variant | Score full / introduced / corrected | Met requirements % introduced → corrected |
+|---|---|---|---|---|
+| feature_deployment | nvidia | minus_step | 86 / 55 / 91 | 51.7 → 86.2 |
+| feature_deployment | nvidia | minus_role | 86 / 69 / 87 | 51.7 → 86.2 |
+| feature_deployment | nvidia | wrong_role | 86 / 75 / 89 | 62.1 → 82.8 |
+| feature_deployment | nvidia | swap_order | 86 / 86 / 85 | 82.8 → 82.8 |
+
+Results written to C:\Users\nikio\OneDrive\Рабочий стол\University\BP1\drive-download-20261007T100528Z-1-001\BP_MykytaNosenko\Prompt2Flow\BP_Prompt2Flow\experiments\results\detection_smoke

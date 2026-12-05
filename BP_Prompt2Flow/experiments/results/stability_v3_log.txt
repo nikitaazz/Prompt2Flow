@@ -1,0 +1,166 @@
+[feature_deployment] generating / loading diagram
+  full       nvidia  run 1: score  76  requirements 15
+  full       nvidia  run 2: score  76  requirements 15
+  full       nvidia  run 3: score  72  requirements 15
+  full       nvidia  run 4: score  76  requirements 15
+  full       nvidia  run 5: score  76  requirements 15
+  full       gemini  run 1: score  95  requirements 8
+  full       gemini  run 2: score  90  requirements 8
+  full       gemini  run 3: score  95  requirements 8
+  full       gemini  run 4: score 100  requirements 8
+  full       gemini  run 5: score 100  requirements 8
+  minus_step nvidia  run 1: score  55  requirements 15
+  minus_step nvidia  run 2: score  55  requirements 15
+  minus_step nvidia  run 3: score  55  requirements 15
+  minus_step nvidia  run 4: score  65  requirements 15
+  minus_step nvidia  run 5: score  55  requirements 15
+  minus_step gemini  run 1: score  52  requirements 8
+  minus_step gemini  run 2: score  64  requirements 8
+  minus_step gemini  run 3: score  62  requirements 8
+  minus_step gemini  run 4: score  57  requirements 8
+  minus_step gemini  run 5: score  57  requirements 8
+[apricot_pies] generating / loading diagram
+  full       nvidia  run 1: score  78  requirements 19
+  full       nvidia  run 2: score  78  requirements 19
+  full       nvidia  run 3: score  75  requirements 19
+  full       nvidia  run 4: score  84  requirements 19
+  full       nvidia  run 5: score  76  requirements 19
+  full       gemini  run 1: score  97  requirements 12
+  full       gemini  run 2: score  92  requirements 12
+  full       gemini  run 3: score  87  requirements 12
+  full       gemini  run 4: score  87  requirements 12
+  full       gemini  run 5: score  92  requirements 12
+  minus_step nvidia  run 1: score  76  requirements 19
+  minus_step nvidia  run 2: score  64  requirements 19
+  minus_step nvidia  run 3: score  81  requirements 19
+  minus_step nvidia  run 4: score  78  requirements 19
+  minus_step nvidia  run 5: score  76  requirements 19
+  minus_step gemini  run 1: score  95  requirements 12
+  minus_step gemini  run 2: score  90  requirements 12
+  minus_step gemini  run 3: score  90  requirements 12
+  minus_step gemini  run 4: score  90  requirements 12
+  minus_step gemini  run 5: score  90  requirements 12
+[trench_digging] generating / loading diagram
+  full       nvidia  run 1: score  64  requirements 12
+  full       nvidia  run 2: score  68  requirements 12
+  full       nvidia  run 3: score  64  requirements 12
+  full       nvidia  run 4: score  64  requirements 12
+  full       nvidia  run 5: score  68  requirements 12
+  full       gemini  run 1: score  85  requirements 8
+  full       gemini  run 2: score  85  requirements 8
+  full       gemini  run 3: score  78  requirements 8
+  full       gemini  run 4: score  70  requirements 8
+  full       gemini  run 5: score  70  requirements 8
+  minus_step nvidia  run 1: score  50  requirements 12
+  minus_step nvidia  run 2: score  50  requirements 12
+  minus_step nvidia  run 3: score  50  requirements 12
+  minus_step nvidia  run 4: score  50  requirements 12
+  minus_step nvidia  run 5: score  50  requirements 12
+  minus_step gemini  run 1: score  65  requirements 8
+  minus_step gemini  run 2: score  70  requirements 8
+  minus_step gemini  run 3: score  58  requirements 8
+  minus_step gemini  run 4: score  70  requirements 8
+  minus_step gemini  run 5: score  70  requirements 8
+[egg_frying] generating / loading diagram
+  full       nvidia  run 1: score  97  requirements 12
+  full       nvidia  run 2: score  97  requirements 12
+  full       nvidia  run 3: score  97  requirements 12
+  full       nvidia  run 4: score  97  requirements 12
+  full       nvidia  run 5: score  97  requirements 12
+  full       gemini  run 1: score 100  requirements 8
+  full       gemini  run 2: score 100  requirements 8
+  full       gemini  run 3: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  full       gemini  run 4: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  full       gemini  run 5: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  minus_step nvidia  run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  minus_step nvidia  run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  minus_step nvidia  run 3: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  minus_step nvidia  run 4: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  minus_step nvidia  run 5: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  minus_step gemini  run 1: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  minus_step gemini  run 2: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  minus_step gemini  run 3: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  minus_step gemini  run 4: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  minus_step gemini  run 5: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+[shuffled_order] generating / loading diagram
+  full       nvidia  run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  full       nvidia  run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  full       nvidia  run 3: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  full       nvidia  run 4: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  full       nvidia  run 5: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  full       gemini  run 1: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  full       gemini  run 2: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  full       gemini  run 3: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  full       gemini  run 4: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  full       gemini  run 5: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  minus_step nvidia  run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  minus_step nvidia  run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  minus_step nvidia  run 3: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  minus_step nvidia  run 4: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  minus_step nvidia  run 5: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+  minus_step gemini  run 1: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  minus_step gemini  run 2: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  minus_step gemini  run 3: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  minus_step gemini  run 4: ERROR /evaluate-model returned 503: {"detail":"Gemini API is unavailable: HTTPSConnectionPool(host='generativelanguage.googlea
+  minus_step gemini  run 5: score  94  requirements 11
+[aac_production] generating / loading diagram
+  full       nvidia  run 1: score  49  requirements 20
+  full       nvidia  run 2: score  46  requirements 20
+  full       nvidia  run 3: score  47  requirements 20
+  full       nvidia  run 4: score  49  requirements 20
+  full       nvidia  run 5: score  49  requirements 20
+  full       gemini  run 1: score  49  requirements 16
+  full       gemini  run 2: score  56  requirements 16
+  full       gemini  run 3: score  52  requirements 16
+  full       gemini  run 4: score  52  requirements 16
+  full       gemini  run 5: score  49  requirements 16
+  minus_step nvidia  run 1: score  44  requirements 20
+  minus_step nvidia  run 2: score  41  requirements 20
+  minus_step nvidia  run 3: score  44  requirements 20
+  minus_step nvidia  run 4: score  45  requirements 20
+  minus_step nvidia  run 5: score  44  requirements 20
+  minus_step gemini  run 1: score  45  requirements 16
+  minus_step gemini  run 2: score  42  requirements 16
+  minus_step gemini  run 3: score  49  requirements 16
+  minus_step gemini  run 4: score  49  requirements 16
+  minus_step gemini  run 5: score  45  requirements 16
+
+| Case | Variant | Evaluator | Runs | Score mean ± SD | Score min–max | Requirements mean ± SD |
+|---|---|---|---|---|---|---|
+| feature_deployment | full | nvidia | 5 | 75.2 ± 1.8 | 72–76 | 15 ± 0.0 |
+| feature_deployment | full | gemini | 5 | 96 ± 4.2 | 90–100 | 8 ± 0.0 |
+| feature_deployment | minus_step | nvidia | 5 | 57 ± 4.5 | 55–65 | 15 ± 0.0 |
+| feature_deployment | minus_step | gemini | 5 | 58.4 ± 4.7 | 52–64 | 8 ± 0.0 |
+| apricot_pies | full | nvidia | 5 | 78.2 ± 3.5 | 75–84 | 19 ± 0.0 |
+| apricot_pies | full | gemini | 5 | 91 ± 4.2 | 87–97 | 12 ± 0.0 |
+| apricot_pies | minus_step | nvidia | 5 | 75 ± 6.5 | 64–81 | 19 ± 0.0 |
+| apricot_pies | minus_step | gemini | 5 | 91 ± 2.2 | 90–95 | 12 ± 0.0 |
+| trench_digging | full | nvidia | 5 | 65.6 ± 2.2 | 64–68 | 12 ± 0.0 |
+| trench_digging | full | gemini | 5 | 77.6 ± 7.5 | 70–85 | 8 ± 0.0 |
+| trench_digging | minus_step | nvidia | 5 | 50 ± 0.0 | 50–50 | 12 ± 0.0 |
+| trench_digging | minus_step | gemini | 5 | 66.6 ± 5.3 | 58–70 | 8 ± 0.0 |
+| egg_frying | full | nvidia | 5 | 97 ± 0.0 | 97–97 | 12 ± 0.0 |
+| egg_frying | full | gemini | 2 | 100 ± 0.0 | 100–100 | 8 ± 0.0 |
+| egg_frying | minus_step | nvidia | 0 |  ±  | – |  ±  |
+| egg_frying | minus_step | gemini | 0 |  ±  | – |  ±  |
+| shuffled_order | full | nvidia | 0 |  ±  | – |  ±  |
+| shuffled_order | full | gemini | 0 |  ±  | – |  ±  |
+| shuffled_order | minus_step | nvidia | 0 |  ±  | – |  ±  |
+| shuffled_order | minus_step | gemini | 1 | 94 ± 0.0 | 94–94 | 11 ± 0.0 |
+| aac_production | full | nvidia | 5 | 48 ± 1.4 | 46–49 | 20 ± 0.0 |
+| aac_production | full | gemini | 5 | 51.6 ± 2.9 | 49–56 | 16 ± 0.0 |
+| aac_production | minus_step | nvidia | 5 | 43.6 ± 1.5 | 41–45 | 20 ± 0.0 |
+| aac_production | minus_step | gemini | 5 | 46 ± 3.0 | 42–49 | 16 ± 0.0 |
+
+Score drop after removing one step (full mean − minus_step mean):
+
+- feature_deployment / nvidia: 18.2 points (removed step: "Merge branch, deploy to production, remove branch, notify client")
+- feature_deployment / gemini: 37.6 points (removed step: "Merge branch, deploy to production, remove branch, notify client")
+- apricot_pies / nvidia: 3.2 points (removed step: "Let dough rise")
+- apricot_pies / gemini: 0 points (removed step: "Let dough rise")
+- trench_digging / nvidia: 15.6 points (removed step: "Check digging")
+- trench_digging / gemini: 11.0 points (removed step: "Check digging")
+- aac_production / nvidia: 4.4 points (removed step: "Cut cake")
+- aac_production / gemini: 5.6 points (removed step: "Cut cake")
+
+Results written to C:\Users\nikio\OneDrive\Рабочий стол\University\BP1\drive-download-20261007T100528Z-1-001\BP_MykytaNosenko\Prompt2Flow\BP_Prompt2Flow\experiments\results_v3

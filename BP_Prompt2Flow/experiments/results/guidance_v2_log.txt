@@ -1,0 +1,67 @@
+[feature_deployment] reviewing
+[feature_deployment] checklist 2/5 -> 5/5, 3 clarifications
+  raw    gen 1 run 1: score 72  requirements 15
+  raw    gen 1 run 2: score 64  requirements 15
+  raw    gen 2 run 1: score 64  requirements 15
+  raw    gen 2 run 2: score 64  requirements 15
+  guided gen 1 run 1: ERROR HTTPConnectionPool(host='127.0.0.1', port=8001): Read timed out. (read timeout=300)
+  guided gen 1 run 2: score 87  requirements 20
+  guided gen 2 run 1: score 79  requirements 20
+  guided gen 2 run 2: score 79  requirements 20
+[apricot_pies] reviewing
+[apricot_pies] checklist 2/5 -> 2/5, 2 clarifications
+  raw    gen 1 run 1: score 91  requirements 19
+  raw    gen 1 run 2: score 91  requirements 19
+  raw    gen 2 run 1: score 97  requirements 19
+  raw    gen 2 run 2: score 97  requirements 19
+  guided gen 1 run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integr
+  guided gen 1 run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integr
+  guided gen 2 run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integr
+  guided gen 2 run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integr
+[trench_digging] reviewing
+[trench_digging] checklist 4/5 -> 5/5, 1 clarifications
+  raw    gen 1 run 1: score 91  requirements 12
+  raw    gen 1 run 2: score 91  requirements 12
+  raw    gen 2 run 1: score 82  requirements 12
+  raw    gen 2 run 2: score 82  requirements 12
+  guided gen 1 run 1: score 91  requirements 13
+  guided gen 1 run 2: score 91  requirements 13
+  guided gen 2 run 1: score 92  requirements 13
+  guided gen 2 run 2: score 92  requirements 13
+[egg_frying] reviewing
+[egg_frying] checklist 1/5 -> 4/5, 3 clarifications
+  raw    gen 1 run 1: score 97  requirements 12
+  raw    gen 1 run 2: score 97  requirements 12
+  raw    gen 2 run 1: score 97  requirements 12
+  raw    gen 2 run 2: score 97  requirements 12
+  guided gen 1 run 1: score 100  requirements 13
+  guided gen 1 run 2: score 100  requirements 13
+  guided gen 2 run 1: score 100  requirements 13
+  guided gen 2 run 2: score 100  requirements 13
+[shuffled_order] reviewing
+[shuffled_order] checklist 4/5 -> 5/5, 2 clarifications
+  raw    gen 1 run 1: score 91  requirements 12
+  raw    gen 1 run 2: score 91  requirements 12
+  raw    gen 2 run 1: score 91  requirements 12
+  raw    gen 2 run 2: score 91  requirements 12
+  guided gen 1 run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integr
+  guided gen 1 run 2: score 91  requirements 12
+  guided gen 2 run 1: score 100  requirements 12
+  guided gen 2 run 2: score 100  requirements 12
+[aac_production] reviewing
+[aac_production] checklist 1/5 -> 1/5, 0 clarifications
+  raw gen 1: generation failed
+  raw gen 2: generation failed
+  guided gen 1: generation failed
+  guided gen 2: generation failed
+
+| Case | Checklist raw → guided | Clarifications | Raw score | Guided score | Change |
+|---|---|---|---|---|---|
+| feature_deployment | 2/5 → 5/5 | 3 | 66.0 ± 4.0 | 81.7 ± 4.6 | +15.7 |
+| apricot_pies | 2/5 → 2/5 | 2 | 94.0 ± 3.5 | – | – |
+| trench_digging | 4/5 → 5/5 | 1 | 86.5 ± 5.2 | 91.5 ± 0.6 | +5.0 |
+| egg_frying | 1/5 → 4/5 | 3 | 97.0 ± 0.0 | 100.0 ± 0.0 | +3.0 |
+| shuffled_order | 4/5 → 5/5 | 2 | 91.0 ± 0.0 | 97.0 ± 5.2 | +6.0 |
+| aac_production | 1/5 → 1/5 | 0 | – | – | – |
+
+Scores: mean ± SD over 2 generated diagrams × 2 evaluations (nvidia), each diagram judged against its own description.

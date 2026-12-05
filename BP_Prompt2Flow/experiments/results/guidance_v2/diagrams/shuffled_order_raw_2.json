@@ -1,0 +1,154 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "label": "Order received",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t_stock",
+      "type": "task",
+      "label": "Check stock",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "gw_stock",
+      "type": "gateway",
+      "label": "All items in stock?",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t_inform",
+      "type": "task",
+      "label": "Inform customer",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "end_cancel",
+      "type": "endEvent",
+      "label": "Order cancelled",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t_payment",
+      "type": "task",
+      "label": "Confirm payment",
+      "actor": "Accountant",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t_pack",
+      "type": "task",
+      "label": "Pack items",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t_print",
+      "type": "task",
+      "label": "Print shipping label",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t_give",
+      "type": "task",
+      "label": "Give package to courier",
+      "actor": "Warehouse clerk",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "t_deliver",
+      "type": "task",
+      "label": "Deliver package and obtain signature",
+      "actor": "Courier",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "end_success",
+      "type": "endEvent",
+      "label": "Delivery completed",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "t_stock",
+      "label": null
+    },
+    {
+      "id": "e2",
+      "source": "t_stock",
+      "target": "gw_stock",
+      "label": null
+    },
+    {
+      "id": "e3",
+      "source": "gw_stock",
+      "target": "t_payment",
+      "label": "Yes"
+    },
+    {
+      "id": "e4",
+      "source": "gw_stock",
+      "target": "t_inform",
+      "label": "No"
+    },
+    {
+      "id": "e5",
+      "source": "t_inform",
+      "target": "end_cancel",
+      "label": null
+    },
+    {
+      "id": "e6",
+      "source": "t_payment",
+      "target": "t_pack",
+      "label": null
+    },
+    {
+      "id": "e7",
+      "source": "t_pack",
+      "target": "t_print",
+      "label": null
+    },
+    {
+      "id": "e8",
+      "source": "t_print",
+      "target": "t_give",
+      "label": null
+    },
+    {
+      "id": "e9",
+      "source": "t_give",
+      "target": "t_deliver",
+      "label": null
+    },
+    {
+      "id": "e10",
+      "source": "t_deliver",
+      "target": "end_success",
+      "label": null
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "label": "Feature ready for testing",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "pushStaging",
+      "type": "task",
+      "label": "Push to staging and send client message",
+      "actor": "Developer",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "clientTest",
+      "type": "task",
+      "label": "Client tests feature",
+      "actor": "Client",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "clientDecision",
+      "type": "gateway",
+      "label": "Client decision",
+      "actor": "Client",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "mergeDeployNotify",
+      "type": "task",
+      "label": "Merge, deploy, and notify client",
+      "actor": "Developer",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "developerRevise",
+      "type": "task",
+      "label": "Developer revises feature",
+      "actor": "Developer",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "receiveFeedback",
+      "type": "task",
+      "label": "Developer receives client feedback",
+      "actor": "Developer",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "feedbackDecision",
+      "type": "gateway",
+      "label": "Feedback outcome",
+      "actor": "Developer",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "makeChangesUpdateStaging",
+      "type": "task",
+      "label": "Make changes and update staging",
+      "actor": "Developer",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "mergeProductionDeploy",
+      "type": "task",
+      "label": "Merge to main and deploy to production",
+      "actor": "Developer",
+      "duration_minutes": null,
+      "cost_euros": null
+    },
+    {
+      "id": "end",
+      "type": "endEvent",
+      "label": "Successful deployment to production",
+      "actor": null,
+      "duration_minutes": null,
+      "cost_euros": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "pushStaging",
+      "label": null
+    },
+    {
+      "id": "e2",
+      "source": "pushStaging",
+      "target": "clientTest",
+      "label": null
+    },
+    {
+      "id": "e3",
+      "source": "clientTest",
+      "target": "clientDecision",
+      "label": null
+    },
+    {
+      "id": "e4",
+      "source": "clientDecision",
+      "target": "mergeDeployNotify",
+      "label": "Confirm"
+    },
+    {
+      "id": "e5",
+      "source": "clientDecision",
+      "target": "developerRevise",
+      "label": "Adjust"
+    },
+    {
+      "id": "e6",
+      "source": "mergeDeployNotify",
+      "target": "end",
+      "label": null
+    },
+    {
+      "id": "e7",
+      "source": "developerRevise",
+      "target": "clientTest",
+      "label": null
+    },
+    {
+      "id": "e8",
+      "source": "clientTest",
+      "target": "receiveFeedback",
+      "label": "Feedback"
+    },
+    {
+      "id": "e9",
+      "source": "receiveFeedback",
+      "target": "feedbackDecision",
+      "label": null
+    },
+    {
+      "id": "e10",
+      "source": "feedbackDecision",
+      "target": "makeChangesUpdateStaging",
+      "label": "Changes needed"
+    },
+    {
+      "id": "e11",
+      "source": "feedbackDecision",
+      "target": "mergeProductionDeploy",
+      "label": "Ready for production"
+    },
+    {
+      "id": "e12",
+      "source": "makeChangesUpdateStaging",
+      "target": "clientTest",
+      "label": null
+    },
+    {
+      "id": "e13",
+      "source": "mergeProductionDeploy",
+      "target": "end",
+      "label": null
+    }
+  ]
+}

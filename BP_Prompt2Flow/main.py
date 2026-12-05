@@ -830,8 +830,10 @@ def _parse_json_object(text: str) -> dict:
     return result
 
 
-def nvidia_generate(system_prompt: str, user_prompt: str, max_tokens: int = 3000, as_json: bool = True):
-    """Calls the NVIDIA API and returns the parsed JSON object (as_json=True) or plain text."""
+def nvidia_generate(system_prompt: str, user_prompt: str, max_tokens: int = 3000, as_json: bool = True,
+                    thinking: bool = True):
+    """Calls the NVIDIA API and returns the parsed JSON object (as_json=True) or plain text.
+    thinking=False switches the reasoning off: about seven times faster, used for the simpler evaluation steps."""
     if not NVIDIA_API_KEY:
         raise HTTPException(status_code=503, detail="Set NVIDIA_API_KEY in .env.")
     payload = {
@@ -840,9 +842,16 @@ def nvidia_generate(system_prompt: str, user_prompt: str, max_tokens: int = 3000
         "temperature": 0.0,
         "max_tokens": max_tokens,
     }
+    if not thinking:
+        payload["chat_template_kwargs"] = {"enable_thinking": False}
     try:
-        response = requests.post(NVIDIA_URL, json=payload, timeout=(10, 180),
-                                 headers={"Authorization": f"Bearer {NVIDIA_API_KEY}", "Content-Type": "application/json"})
+        headers = {"Authorization": f"Bearer {NVIDIA_API_KEY}", "Content-Type": "application/json"}
+        # The reasoning model needs several minutes for a long requirement list, especially under load;
+        # a dropped connection is retried once
+        try:
+            response = requests.post(NVIDIA_URL, json=payload, timeout=(10, 480), headers=headers)
+        except requests.exceptions.ConnectionError:
+            response = requests.post(NVIDIA_URL, json=payload, timeout=(10, 480), headers=headers)
         response.raise_for_status()
         choices = response.json().get("choices") or []
         text = str(((choices[0].get("message") or {}).get("content") if choices else "") or "")
@@ -885,12 +894,13 @@ FLOW OUTLINE:
 """
     # Reasoning models spend part of the budget on thinking, so 2000 tokens cut off longer diagrams
     system_prompt = "You translate process diagrams into faithful plain-text process descriptions."
+    fast = {"thinking": False} if evaluator == "nvidia" else {}
     try:
-        return EVALUATORS[evaluator](system_prompt, prompt, max_tokens=5000, as_json=False)
+        return EVALUATORS[evaluator](system_prompt, prompt, max_tokens=5000, as_json=False, **fast)
     except HTTPException as exc:
         if exc.status_code != 502:
             raise
-        return EVALUATORS[evaluator](system_prompt, prompt, max_tokens=5000, as_json=False)
+        return EVALUATORS[evaluator](system_prompt, prompt, max_tokens=5000, as_json=False, **fast)
 
 
 EVENT_NODE_TYPES = {"startEvent", "endEvent"}
@@ -978,15 +988,18 @@ ACCURACY_CATEGORIES = {"step", "actor", "decision", "order", "outcome"}
 JUDGE_VOTES = {"nvidia": 3, "gemini": 1, "groq": 1}
 
 
-def evaluator_json(evaluator: str, system_prompt: str, user_prompt: str, max_tokens: int = 16000) -> dict:
+def evaluator_json(evaluator: str, system_prompt: str, user_prompt: str, max_tokens: int = 16000,
+                   thinking: bool = True) -> dict:
+    """thinking=False switches off the reasoning of NVIDIA (the other evaluators ignore it)."""
     if evaluator == "groq":
         return groq_json(system_prompt, user_prompt, max_tokens=min(max_tokens, 3000))
+    fast = {"thinking": False} if evaluator == "nvidia" and not thinking else {}
     try:
-        return EVALUATORS[evaluator](system_prompt, user_prompt, max_tokens=max_tokens)
+        return EVALUATORS[evaluator](system_prompt, user_prompt, max_tokens=max_tokens, **fast)
     except HTTPException as exc:
         if exc.status_code != 502:  # retry only an unusable answer (cut off, broken JSON), not rate limits or outages
             raise
-        return EVALUATORS[evaluator](system_prompt, user_prompt, max_tokens=max_tokens)
+        return EVALUATORS[evaluator](system_prompt, user_prompt, max_tokens=max_tokens, **fast)
 
 
 def _words(text: str) -> List[str]:
@@ -1023,16 +1036,16 @@ Rules:
 - Skip "start X" / "finish X" / "finish work" when X is already a step or the phrase only marks the end of the process.
 - The description may be unstructured: sentences can come in any order and clarifications may be appended at the end.
   Merge everything that is said about one activity into one requirement.
-- "order" ONLY when the text states it with words such as "after", "then", "before", "first", "once", "only when", "until",
-  AND the order is not already obvious from the steps themselves (no "test before deciding on the test result").
-  The order in which the sentences appear in the text is NOT an order requirement.
-  Example: "We bake the pies. Anna prepares the dough." gives no order requirement from the sentence order.
-- Use "actor" only when the performer is not already obvious from the step text; never create an actor requirement
-  that repeats a step requirement word for word.
-- quote: copy the words of the description that state the requirement VERBATIM, in the original language (a short fragment, at most about 20 words).
+- "order" for every sequence stated with "after", "then", "before", "first", "once", "only when", "until", or by a numbered
+  list of steps (consecutive numbers), even when it seems natural. Name both activities, never "step 1 before step 2".
+  Not between an activity and the decision on its own result, and not between actions listed in one sentence.
+  The order of plain sentences is NOT an order requirement.
+- "actor" for every activity whose performer the description names, also when the performer is in the step text:
+  "the developer pushes it to staging" gives a step AND an actor requirement with role "Developer".
+- quote: copy the words of the description that state the requirement VERBATIM, in the original language (a short fragment, at most about 12 words).
   Leave out any double quote characters from the quote so the JSON stays valid.
 - text: the requirement, in English.
-- role: only for "actor" — the performer in English, as it would be written on a diagram lane.
+- role: required for "actor" — the performer in English, as it would be written on a diagram lane; empty for other categories.
 - importance: 3 = core of the process, 2 = important detail, 1 = minor detail.
 
 Return only JSON:
@@ -1045,7 +1058,7 @@ PROCESS DESCRIPTION:
 def extract_requirements(description: str, evaluator: str) -> List[dict]:
     """Splits the description into requirements. Requirements whose quote is not found in the description are dropped."""
     result = evaluator_json(evaluator, "You extract verifiable requirements from process descriptions and return only valid JSON.",
-                            REQUIREMENTS_PROMPT + description, max_tokens=16000)
+                            REQUIREMENTS_PROMPT + description, max_tokens=16000, thinking=False)
     requirements, seen = [], set()
     for raw in result.get("requirements") or result.get("_items") or []:
         if not isinstance(raw, dict):
@@ -1095,17 +1108,30 @@ def save_requirement_set(set_id: str, evaluator: str, requirements: List[dict]) 
             (set_id, evaluator, json.dumps(requirements, ensure_ascii=False), "[]", datetime.now(timezone.utc).isoformat()))
 
 
-def _reachable(outgoing: dict, source: str, target: str) -> bool:
-    stack, seen = [source], set()
-    while stack:
-        nid = stack.pop()
+def _distance(outgoing: dict, source: str, target: str):
+    """Number of edges on the shortest path from source to target, or None when target is not reachable."""
+    queue, seen = [(source, 0)], {source}
+    while queue:
+        nid, dist = queue.pop(0)
         for nxt, _ in outgoing.get(nid, []):
             if nxt == target:
-                return True
+                return dist + 1
             if nxt not in seen:
                 seen.add(nxt)
-                stack.append(nxt)
-    return False
+                queue.append((nxt, dist + 1))
+    return None
+
+
+ROLE_STOP_WORDS = {"the", "a", "an", "of", "and", "or", "team", "department", "staff"}
+
+
+def same_role(required: str, actual: str) -> bool:
+    """Two role names match when they share a word; words with the same first five letters count as equal
+    (developer / developers). A role made only of stop words (e.g. "Team") is compared as it is."""
+    def stems(text: str) -> set:
+        words = _words(text)
+        return {w[:5] for w in (w for w in words if w not in ROLE_STOP_WORDS)} or {w[:5] for w in words}
+    return bool(stems(required) & stems(actual))
 
 
 def check_requirement(requirement: dict, status: str, refs: List[int], flow) -> tuple:
@@ -1119,12 +1145,19 @@ def check_requirement(requirement: dict, status: str, refs: List[int], flow) -> 
     if category == "order" and len(valid) >= 2:
         # Both activities are in the diagram: the flow decides, not the judge
         first, last = valid[0], valid[-1]
-        forward, backward = _reachable(outgoing, first, last), _reachable(outgoing, last, first)
         if first == last:
             return ("met" if status == "met" else "partial"), "both activities are in the same step"
-        if forward and not backward:
+        forward, backward = _distance(outgoing, first, last), _distance(outgoing, last, first)
+        if forward is not None and backward is not None:
+            # A loop connects both steps in both directions: the shorter way decides (the loop-back edge is the long way)
+            if forward < backward:
+                return "met", "order confirmed by the diagram flow"
+            if backward < forward:
+                return "partial", "the diagram has the opposite order"
+            return ("partial" if status == "met" else status), "the order is not determined by the diagram flow"
+        if forward is not None:
             return "met", "order confirmed by the diagram flow"
-        if backward and not forward:
+        if backward is not None:
             return "partial", "the diagram has the opposite order"
         return ("partial" if status == "met" else status), "the order is not determined by the diagram flow"
     if status == "missing":
@@ -1138,11 +1171,19 @@ def check_requirement(requirement: dict, status: str, refs: List[int], flow) -> 
 
     predecessors = {nid: [src for src, outs in outgoing.items() if any(t == nid for t, _ in outs)] for nid in valid}
     if category == "actor":
-        # A decision without a role takes the role of the step before it
-        roles = [by_id[nid].get("actor") or next((by_id[p].get("actor") for p in predecessors[nid] if by_id[p].get("actor")), "")
-                 for nid in valid]
-        if not any(str(role or "").strip() for role in roles):
+        def role_of(nid: str) -> str:
+            own = str(by_id[nid].get("actor") or "").strip()
+            is_decision = by_id[nid].get("type") == "gateway" or len(outgoing.get(nid, [])) > 1
+            if own or not is_decision:
+                return own
+            # Only a decision without a role takes the role of the step before it
+            return next((str(by_id[p].get("actor")).strip() for p in predecessors[nid] if by_id[p].get("actor")), "")
+        roles = [role_of(nid) for nid in valid]
+        if not any(roles):
             return "partial", "the step has no role in the diagram"
+        required = str(requirement.get("role") or "").strip()
+        if required and not any(same_role(required, role) for role in roles if role):
+            return "partial", f"the step is performed by a different role ({', '.join(r for r in roles if r)})"
     if category == "decision":
         candidates = valid + [p for nid in valid for p in predecessors[nid]]
         branching = [nid for nid in candidates if len(outgoing.get(nid, [])) > 1]

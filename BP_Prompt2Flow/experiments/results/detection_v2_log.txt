@@ -1,0 +1,74 @@
+[feature_deployment] minus_branch: not applicable to this diagram
+[feature_deployment] full         nvidia run 1: score  75  worsened 0 []
+[feature_deployment] full         nvidia run 2: score  80  worsened 0 []
+[feature_deployment] minus_step   nvidia run 1: score  57  worsened 6 ['actor', 'decision', 'step']
+[feature_deployment] minus_step   nvidia run 2: score  57  worsened 7 ['actor', 'decision', 'step']
+[feature_deployment] minus_step   nvidia corrected run 1: score  93
+[feature_deployment] minus_step   nvidia corrected run 2: score  98
+[feature_deployment] minus_role   nvidia run 1: score  72  worsened 6 ['actor', 'decision', 'step']
+[feature_deployment] minus_role   nvidia run 2: score  85  worsened 2 ['actor', 'decision']
+[feature_deployment] minus_role   nvidia corrected run 1: score  85
+[feature_deployment] minus_role   nvidia corrected run 2: score  85
+[feature_deployment] wrong_role   nvidia run 1: score  76  worsened 6 ['actor', 'decision', 'step']
+[feature_deployment] wrong_role   nvidia run 2: score  76  worsened 6 ['actor', 'decision', 'step']
+[feature_deployment] wrong_role   nvidia corrected run 1: score  65
+[feature_deployment] wrong_role   nvidia corrected run 2: score  65
+[feature_deployment] swap_order   nvidia run 1: score  80  worsened 2 ['actor', 'decision']
+[feature_deployment] swap_order   nvidia run 2: score  85  worsened 2 ['actor', 'decision']
+[feature_deployment] swap_order   nvidia corrected run 1: score  93
+[feature_deployment] swap_order   nvidia corrected run 2: score  96
+[apricot_pies] minus_role: not applicable to this diagram
+[apricot_pies] wrong_role: not applicable to this diagram
+[apricot_pies] minus_branch: not applicable to this diagram
+[apricot_pies] full         nvidia run 1: score  63  worsened 0 []
+[apricot_pies] full         nvidia run 2: score  84  worsened 0 []
+[apricot_pies] minus_step   nvidia run 1: score  70  worsened 4 ['step']
+[apricot_pies] minus_step   nvidia run 2: score  62  worsened 4 ['step']
+[apricot_pies] minus_step correction: placeholder diagram returned
+[apricot_pies] swap_order   nvidia run 1: score  76  worsened 1 ['step']
+[apricot_pies] swap_order   nvidia run 2: score  76  worsened 1 ['step']
+[apricot_pies] swap_order   nvidia corrected run 1: score  70
+[apricot_pies] swap_order   nvidia corrected run 2: score  81
+[trench_digging] wrong_role: not applicable to this diagram
+[trench_digging] minus_branch: not applicable to this diagram
+[trench_digging] full         nvidia run 1: score  75  worsened 0 []
+[trench_digging] full         nvidia run 2: score  78  worsened 0 []
+[trench_digging] minus_step   nvidia run 1: score  51  worsened 4 ['order', 'step']
+[trench_digging] minus_step   nvidia run 2: score  51  worsened 4 ['order', 'step']
+[trench_digging] minus_step   nvidia corrected run 1: score  96
+[trench_digging] minus_step   nvidia corrected run 2: score 100
+[trench_digging] minus_role   nvidia run 1: score  72  worsened 1 ['order']
+[trench_digging] minus_role   nvidia run 2: score  79  worsened 0 []
+[trench_digging] minus_role   nvidia corrected run 1: score 100
+[trench_digging] minus_role   nvidia corrected run 2: score 100
+[trench_digging] swap_order nvidia run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+[trench_digging] swap_order nvidia run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+[egg_frying] minus_role: not applicable to this diagram
+[egg_frying] wrong_role: not applicable to this diagram
+[egg_frying] full nvidia run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+[egg_frying] full nvidia run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+[egg_frying] minus_step nvidia run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+[egg_frying] minus_step nvidia run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+[egg_frying] minus_branch nvidia run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+[egg_frying] minus_branch nvidia run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+[egg_frying] swap_order nvidia run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+[egg_frying] swap_order nvidia run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integrate.api.nvidia.com',
+[shuffled_order] minus_branch: not applicable to this diagram
+[shuffled_order] full         nvidia run 1: score  95  worsened 0 []
+[shuffled_order] full         nvidia run 2: score  95  worsened 0 []
+[shuffled_order] minus_step   nvidia run 1: score  75  worsened 4 ['actor', 'order', 'step']
+[shuffled_order] minus_step   nvidia run 2: score  75  worsened 4 ['actor', 'order', 'step']
+[shuffled_order] minus_step correction: placeholder diagram returned
+[shuffled_order] minus_role   nvidia run 1: score  92  worsened 1 ['actor']
+[shuffled_order] minus_role   nvidia run 2: score  92  worsened 1 ['actor']
+[shuffled_order] minus_role correction: placeholder diagram returned
+[shuffled_order] wrong_role   nvidia run 1: score  90  worsened 2 ['actor', 'step']
+[shuffled_order] wrong_role   nvidia run 2: score  90  worsened 2 ['actor', 'step']
+[shuffled_order] wrong_role   nvidia corrected run 1: score 100
+[shuffled_order] wrong_role   nvidia corrected run 2: score 100
+[shuffled_order] swap_order   nvidia run 1: score  92  worsened 1 ['order']
+[shuffled_order] swap_order   nvidia run 2: score  92  worsened 1 ['order']
+[shuffled_order] swap_order correction: placeholder diagram returned
+[aac_production] minus_role: not applicable to this diagram
+[aac_production] wrong_role: not applicable to this diagram
+[aac_production] full         nvidia run 1: score  48  worsened 0 []

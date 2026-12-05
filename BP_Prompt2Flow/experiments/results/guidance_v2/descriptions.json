@@ -1,0 +1,221 @@
+{
+  "feature_deployment": {
+    "raw": "Build a business process model which describes deployment of the new feature for the existing website. Usually it is developed on a separate git branch. Here are the steps:\n1. Once the feature is ready, the developer pushes it to the staging site and sends the client a message with a brief description and verification step list.\n2. Having tested the feature, the client:\n2a. Confirms everything works as expected.\n2b. Asks to make some adjustments.\n3. The developer receives the feedback from the client:\n3a. Makes changes in case additional modifications are needed and updates the staging site (see #1)\n3b. Merges git branch into the main and pushes the new functionality to the production site, removes the git branch, notifies the client about successful deployment.",
+    "guided": "Build a business process model which describes deployment of the new feature for the existing website. The process starts when the feature is ready for testing. Usually it is developed on a separate git branch. Here are the steps:\n1. Once the feature is ready, the developer pushes it to the staging site and sends the client a message with a brief description and verification step list.\n2. Having tested the feature, the client:\n2a. Confirms everything works as expected, after which the developer merges, deploys, and notifies the client.\n2b. Asks to make some adjustments, after which the developer revises the feature and the client tests again.\n3. The developer receives the feedback from the client:\n3a. Makes changes in case additional modifications are needed and updates the staging site (see #1)\n3b. Merges git branch into the main and pushes the new functionality to the production site, removes the git branch, notifies the client about successful deployment, resulting in a successful deployment to production.",
+    "answers": [
+      {
+        "question": "What happens after the client confirms or requests adjustments?",
+        "answer": "If the client confirms, the developer merges, deploys, and notifies the client; if adjustments are requested, the developer revises the feature and the client tests again."
+      },
+      {
+        "question": "What event starts this deployment process?",
+        "answer": "Feature ready for testing."
+      },
+      {
+        "question": "What is the expected final outcome of the process?",
+        "answer": "The expected final outcome is a successful deployment to production."
+      }
+    ],
+    "checklist_raw": {
+      "aspects": 2,
+      "missing_aspects": [
+        "trigger_defined",
+        "decisions_defined",
+        "outcome_defined"
+      ],
+      "clear_steps": 2,
+      "steps": 3,
+      "questions": 3
+    },
+    "checklist_guided": {
+      "aspects": 5,
+      "missing_aspects": [],
+      "clear_steps": 5,
+      "steps": 5,
+      "questions": 0
+    }
+  },
+  "apricot_pies": {
+    "raw": "Take a bowl, a whisk, two spoons, and a knife. Take the ingredients. Crack the eggs into the bowl, add sugar and vanilla. Heat the milk and pour it in. Mix everything together. Don't pour in all the milk. Before that, take half a glass of milk, heat it, add sugar and yeast, and leave it for 10 minutes. Then pour this whole mixture into our mixture. Add a pinch of salt.\nTake the flour and measure how much we need. Sift the flour and gradually mix it into the dough. When the dough is almost kneaded, measure the butter and add it. Knead until it stops sticking to your hands.\nCover it with a towel and leave it for an hour.\nTake the apricots, cut them in half, and remove the pits. Wait for the dough to rise.\nWhen the dough has risen, divide it into individual portions. Take a round piece of dough, put an apricot inside. Add a teaspoon of sugar as well. Now wrap it up and put it on the baking tray.\nBefore that, cover the baking tray with baking paper and turn on the oven.\nThen take one egg. Put the yolk in a small plate and brush the pies with it.\nPut them in the oven for 20 to 40 minutes, until golden brown. The oven should be at 180 degrees.",
+    "guided": "The cook takes a bowl, a whisk, two spoons, and a knife. Take the ingredients. Crack the eggs into the bowl, add sugar and vanilla. Heat the milk and pour it in. Mix everything together. Don't pour in all the milk. Before that, take half a glass of milk, heat it, add sugar and yeast, and leave it for 10 minutes. Then pour this whole mixture into our mixture. Add a pinch of salt.\nTake the flour and measure how much we need. Sift the flour and gradually mix it into the dough. When the dough is almost kneaded, measure the butter and add it. Knead until it stops sticking to your hands.\nCover it with a towel and leave it for an hour.\nTake the apricots, cut them in half, and remove the pits. Wait for the dough to rise.\nWhen the dough has risen, divide it into individual portions. Take a round piece of dough, put an apricot inside. Add a teaspoon of sugar as well. Now wrap it up and put it on the baking tray.\nBefore that, cover the baking tray with baking paper and turn on the oven.\nThen take one egg. Put the yolk in a small plate and brush the pies with it.\nPut them in the oven for 20 to 40 minutes, until golden brown. The oven should be at 180 degrees. The result is baked apricot pies.",
+    "answers": [
+      {
+        "question": "Who is performing the cooking steps described?",
+        "answer": "The cook performs all the cooking steps."
+      },
+      {
+        "question": "What event starts the cooking process?",
+        "answer": null
+      },
+      {
+        "question": "What is the expected final product of this process?",
+        "answer": "The final product is baked apricot pies."
+      }
+    ],
+    "checklist_raw": {
+      "aspects": 2,
+      "missing_aspects": [
+        "trigger_defined",
+        "roles_specified",
+        "outcome_defined"
+      ],
+      "clear_steps": 0,
+      "steps": 0,
+      "questions": 1
+    },
+    "checklist_guided": {
+      "aspects": 2,
+      "missing_aspects": [
+        "trigger_defined",
+        "activities_identified",
+        "roles_specified"
+      ],
+      "clear_steps": 0,
+      "steps": 0,
+      "questions": 2
+    }
+  },
+  "trench_digging": {
+    "raw": "I receive an assignment to dig a 40-meter trench. I go to change into my work clothes. I take a shovel, rebar, and a string and mark out the path. After marking the path, I start digging. Once I have finished digging, I check whether everything has been dug properly, both according to my own judgment and the customer's judgment. When everything is approved, I collect my tools, change my clothes, and finish the work.",
+    "guided": "I receive an assignment to dig a 40-meter trench. I go to change into my work clothes. I take a shovel, rebar, and a string and mark out the path. After marking the path, I start digging. Once I have finished digging, I check whether everything has been dug properly, both according to my own judgment and the customer's judgment; if it is not approved, I redo digging. When everything is approved, I collect my tools, change my clothes, and finish the work.",
+    "answers": [
+      {
+        "question": "What happens if the digging is not approved in step 4?",
+        "answer": "Redo digging."
+      }
+    ],
+    "checklist_raw": {
+      "aspects": 4,
+      "missing_aspects": [
+        "decisions_defined"
+      ],
+      "clear_steps": 4,
+      "steps": 5,
+      "questions": 1
+    },
+    "checklist_guided": {
+      "aspects": 5,
+      "missing_aspects": [],
+      "clear_steps": 8,
+      "steps": 8,
+      "questions": 0
+    }
+  },
+  "egg_frying": {
+    "raw": "First, take a frying pan, either non-stick or regular. If it is made of cast iron, add a drop of oil. If it does not have a non-stick coating, use plenty of oil. Put the pan on the stove and wait until it heats up. Crack an egg into the pan without dropping the shell in. Add salt and pepper to taste, then cover the pan with a lid. Wait a couple of minutes, turn off the heat, and scrape the egg off the pan.",
+    "guided": "First, the cook, who wants a fried egg, takes a frying pan, either non-stick or regular. If it is made of cast iron, add a drop of oil. If it does not have a non-stick coating, use plenty of oil. Put the pan on the stove and wait until it heats up. Crack an egg into the pan without dropping the shell in. Add salt and pepper to taste, then cover the pan with a lid. Wait a couple of minutes, turn off the heat, and scrape the egg off the pan, resulting in a fried egg ready to serve.",
+    "answers": [
+      {
+        "question": "Who performs the step of selecting the pan?",
+        "answer": "The cook selects the pan."
+      },
+      {
+        "question": "What starts this egg‑cooking process?",
+        "answer": "The cook wants a fried egg."
+      },
+      {
+        "question": "What is the expected result of the process?",
+        "answer": "The process results in a fried egg ready to serve."
+      }
+    ],
+    "checklist_raw": {
+      "aspects": 1,
+      "missing_aspects": [
+        "trigger_defined",
+        "roles_specified",
+        "decisions_defined",
+        "outcome_defined"
+      ],
+      "clear_steps": 0,
+      "steps": 9,
+      "questions": 3
+    },
+    "checklist_guided": {
+      "aspects": 4,
+      "missing_aspects": [
+        "trigger_defined"
+      ],
+      "clear_steps": 5,
+      "steps": 5,
+      "questions": 0
+    }
+  },
+  "shuffled_order": {
+    "raw": "The courier hands the package to the customer and gets a signature, that is how it ends. Before anything is packed, the warehouse clerk checks whether all ordered items are in stock. If something is missing, the clerk informs the customer and the order is cancelled. Our online shop receives an order from a customer. The clerk packs the items only after the payment has been confirmed by the accountant. Once the package is packed, the clerk prints the shipping label and gives the package to the courier. Oh and the accountant confirms the payment after the stock check, not earlier.",
+    "guided": "The courier hands the package to the customer and gets a signature, that is how it ends. Before anything is packed, the warehouse clerk checks whether all ordered items are in stock. If something is missing, the clerk informs the customer and the order is cancelled. If all ordered items are in stock, the clerk proceeds to packing. The online shop system receives an order from a customer. The clerk packs the items only after the payment has been confirmed by the accountant. Once the package is packed, the clerk prints the shipping label and gives the package to the courier. Oh and the accountant confirms the payment after the stock check, not earlier.",
+    "answers": [
+      {
+        "question": "Who receives the order?",
+        "answer": "Online shop system."
+      },
+      {
+        "question": "What happens if all ordered items are in stock?",
+        "answer": "Proceed to packing."
+      },
+      {
+        "question": "What happens if the payment is not confirmed?",
+        "answer": null
+      }
+    ],
+    "checklist_raw": {
+      "aspects": 4,
+      "missing_aspects": [
+        "roles_specified"
+      ],
+      "clear_steps": 7,
+      "steps": 8,
+      "questions": 1
+    },
+    "checklist_guided": {
+      "aspects": 5,
+      "missing_aspects": [],
+      "clear_steps": 9,
+      "steps": 9,
+      "questions": 0
+    }
+  },
+  "aac_production": {
+    "raw": "Business Processes in Autoclaved Aerated Concrete (AAC) Production\nStage 1 — Raw Material Reception and Incoming Quality Control.\nThe raw materials received include sand, gypsum, cement, quicklime, and aluminium paste.\nStage 2 — Preparation of the Semi-Finished Product (Sand Slurry).\nFor this purpose, river sand and gypsum are fed into a wet grinding mill, where they are ground, mixed with water, and transferred to storage tanks equipped with continuous mixing systems.\nStage 3 — Raw Material Dosing and Mixing.\nThe components to be dosed include sand slurry, recycled slurry, water, cement, lime, and aluminium paste. After dosing, all components are successively fed into a mixer, where they are thoroughly mixed. The resulting mixture is then poured into a casting mould.\nStage 4 — Rising and Pre-Curing of the AAC Cake.\nDuring this stage, hydrogen is released as a result of a chemical reaction, causing the mixture to expand to approximately twice its original volume. During pre-curing, the cake gains sufficient strength to allow the mould to be dismantled and the cake to proceed to the cutting stage.\nStage 5 — Cutting.\nThe cake is cut horizontally and vertically to achieve the specified geometrical dimensions.\nStage 6 — Thermal Treatment (Autoclaving).\nThis stage takes place in autoclaves, where the cut cakes are loaded. The process begins with vacuuming, followed by the introduction of steam for thermal treatment. The pressure is then increased to 12 bar and the temperature rises to 200 °C. After the holding period, the pressure is gradually released. During this stage, the chemical reaction is completed, and the AAC products achieve their final strength.\nStage 7 — Separation and Packaging.\nIf necessary, the cake is separated into individual products. The finished products are then sorted and packaged on wooden pallets.",
+    "guided": "Business Processes in Autoclaved Aerated Concrete (AAC) Production\nStage 1 — Raw Material Reception and Incoming Quality Control.\nThe raw materials received include sand, gypsum, cement, quicklime, and aluminium paste.\nStage 2 — Preparation of the Semi-Finished Product (Sand Slurry).\nFor this purpose, river sand and gypsum are fed into a wet grinding mill, where they are ground, mixed with water, and transferred to storage tanks equipped with continuous mixing systems.\nStage 3 — Raw Material Dosing and Mixing.\nThe components to be dosed include sand slurry, recycled slurry, water, cement, lime, and aluminium paste. After dosing, all components are successively fed into a mixer, where they are thoroughly mixed. The resulting mixture is then poured into a casting mould.\nStage 4 — Rising and Pre-Curing of the AAC Cake.\nDuring this stage, hydrogen is released as a result of a chemical reaction, causing the mixture to expand to approximately twice its original volume. During pre-curing, the cake gains sufficient strength to allow the mould to be dismantled and the cake to proceed to the cutting stage.\nStage 5 — Cutting.\nThe cake is cut horizontally and vertically to achieve the specified geometrical dimensions.\nStage 6 — Thermal Treatment (Autoclaving).\nThis stage takes place in autoclaves, where the cut cakes are loaded. The process begins with vacuuming, followed by the introduction of steam for thermal treatment. The pressure is then increased to 12 bar and the temperature rises to 200 °C. After the holding period, the pressure is gradually released. During this stage, the chemical reaction is completed, and the AAC products achieve their final strength.\nStage 7 — Separation and Packaging.\nIf necessary, the cake is separated into individual products. The finished products are then sorted and packaged on wooden pallets.",
+    "answers": [
+      {
+        "question": "Who performs the raw material reception and quality control?",
+        "answer": null
+      },
+      {
+        "question": "Who prepares the sand slurry?",
+        "answer": "Operator.",
+        "error": "/refine-prompt returned 429: {\"detail\":\"The AI is busy right now (Groq API rate limit). Try again in a moment.\"}"
+      },
+      {
+        "question": "What initiates the AAC production process?",
+        "answer": "Receipt of raw materials initiates the AAC production process.",
+        "error": "/refine-prompt returned 429: {\"detail\":\"The AI is busy right now (Groq API rate limit). Try again in a moment.\"}"
+      }
+    ],
+    "checklist_raw": {
+      "aspects": 1,
+      "missing_aspects": [
+        "trigger_defined",
+        "roles_specified",
+        "decisions_defined",
+        "outcome_defined"
+      ],
+      "clear_steps": 0,
+      "steps": 7,
+      "questions": 3
+    },
+    "checklist_guided": {
+      "aspects": 1,
+      "missing_aspects": [
+        "trigger_defined",
+        "roles_specified",
+        "decisions_defined",
+        "outcome_defined"
+      ],
+      "clear_steps": 0,
+      "steps": 7,
+      "questions": 3
+    }
+  }
+}

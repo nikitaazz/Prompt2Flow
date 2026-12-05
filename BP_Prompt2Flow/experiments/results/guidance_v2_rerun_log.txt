@@ -1,0 +1,26 @@
+[apricot_pies] checklist 2/5 -> 2/5, 2 clarifications
+  raw    gen 1 run 1: score 91  requirements 19
+  raw    gen 1 run 2: score 88  requirements 19
+  raw    gen 2 run 1: score 97  requirements 19
+  raw    gen 2 run 2: score 100  requirements 19
+  guided gen 1 run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integr
+  guided gen 1 run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integr
+  guided gen 2 run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: HTTPSConnectionPool(host='integr
+  guided gen 2 run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: ('Connection aborted.', RemoteDi
+[aac_production] reviewing
+[aac_production] checklist 2/5 -> 3/5, 3 clarifications
+  raw    gen 1 run 1: score 60  requirements 20
+  raw    gen 1 run 2: score 55  requirements 20
+  raw gen 2 run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: ('Connection aborted.', RemoteDi
+  raw gen 2 run 2: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: ('Connection aborted.', RemoteDi
+  guided gen 1 run 1: ERROR /evaluate-model returned 503: {"detail":"NVIDIA API is unavailable: ('Connection aborted.', RemoteDi
+  guided gen 1 run 2: ERROR HTTPConnectionPool(host='127.0.0.1', port=8001): Read timed out. (read timeout=300)
+  guided gen 2 run 1: score 75  requirements 20
+  guided gen 2 run 2: score 65  requirements 20
+
+| Case | Checklist raw → guided | Clarifications | Raw score | Guided score | Change |
+|---|---|---|---|---|---|
+| apricot_pies | 2/5 → 2/5 | 2 | 94.0 ± 5.5 | – | – |
+| aac_production | 2/5 → 3/5 | 3 | 57.5 ± 3.5 | 70.0 ± 7.1 | +12.5 |
+
+Scores: mean ± SD over 2 generated diagrams × 2 evaluations (nvidia), each diagram judged against its own description.

@@ -36,8 +36,46 @@ Then take one egg. Put the yolk in a small plate and brush the pies with it.
 Put them in the oven for 40, 30, or 20 minutes, until golden brown! The oven should be at 180 degrees.
 And enjoy!
 
+Процесс приготовления пирожков с абрикосом начинается с получения заказа на пирожки.
+
+1. Пекарь готовит продукты.
+2. Пекарь собирает миску, ложку и ситечко.
+3. Пекарь делает опару.
+4. Пекарь берёт дрожжи и замачивает их с теплым молоком и ложкой сахара.
+5. Пекарь Ждем 10 мин
+6. Пекарь Берем миску и разбиваем туда 2 яйца.
+7. Пекарь Туда же всыпаем  сахар.
+8. Пекарь  Щепотку соли добавляем в тесто.
+9. Пекарь Вливаем топленное масло в миску.
+10. Пекарь Просеевам муку и вмешиваем муку в тесто.
+11. Оставляем на час.
+12. Пекарь В это время, отделяем абрикос от косточки.
+13. Пекарь Тесто набухло, делим на равные части и раскатывааем
+14. Пекарь Вкладываем в пирожок абрикоску и ложку сахара.
+15. Пекарь устанавливает температуру духовки на 180 градусов и оставляем их запекаться.
+16. Пекарь Через 40 минут проверить готовность.
+16.1 Пекарь Если не готовы допечь.
+16.2 Пекарь Если готовы подавать.
+
 2. Model business process 
 I receive an assignment to dig a 40-meter trench. I go to change into my work clothes. I take a shovel, rebar, and a string and mark out the path. After marking the path, I start digging. Once I have finished digging, I check whether everything has been dug properly, both according to my own judgment and the customer's judgment. When everything is approved, I collect my tools, change my clothes, and finish the work.
+
+The process starts when a customer requests trench excavation.
+1. I receive the assignment to dig a trench.
+2. I receive the work plan.
+3. I assess the scope of the work.
+4. I plan how the trench should be excavated.
+5. I change into protective workwear.
+6. I prepare the necessary tools.
+7. I mark out the trench route.
+8. I excavate the trench.
+9. After the excavation is completed, the customer inspects the trench.
+   - 9.1. If the customer has any remarks, I continue excavating the trench (return to Step 8).
+   - 9.2. If everything is satisfactory, I finish the excavation.
+10. I collect my tools.
+11. I change out of my protective workwear.
+12. I receive the payment.
+13. I leave the site, completing the job: the trench has been excavated, the customer is satisfied, and the payment has been received.
 
 3.
 Business Process: Frying an Egg in a Pan

@@ -157,6 +157,8 @@ const DESCRIPTION_EXAMPLE = [
 
 // Description review timing
 const REVIEW_PAUSE_MS = 2500;      // wait for a pause in typing
+// For the user study: ?review=off hides the live review of the description (the "without review" condition)
+const REVIEW_DISABLED = new URLSearchParams(window.location.search).get('review') === 'off';
 const REVIEW_MIN_GAP_MS = 8000;    // at most one review request every 8 s
 const REVIEW_MIN_CHANGE = 8;       // ignore edits smaller than this many characters
 const REVIEW_TIMEOUT_MS = 60000;   // give up on a review after 60 s
@@ -312,7 +314,8 @@ const GUIDE_RULES = [
   { title: 'Name the performer in every step', hint: 'always with the same name, never a pronoun', bad: 'He checks the order.', good: 'The sales clerk checks the order.' },
   { title: 'One action per step', hint: 'several actions in one step become one box', bad: '3b. Merges the branch, pushes to production and notifies the client.', good: '4. Pushes to production.  5. Removes the branch.  6. Notifies the client.' },
   { title: 'Letters for alternatives, numbers for sequence', hint: 'every outcome says what happens next', bad: '2. The client tests it and maybe asks for changes.', good: '2a. Confirms everything works.  2b. Asks for adjustments.' },
-  { title: 'Make loops and parallel work explicit', hint: 'say where the process returns', bad: 'Otherwise it is repeated.', good: '…makes the changes and updates the staging site (see #1).' },
+  { title: 'Make loops explicit', hint: 'say where the process returns', bad: 'Otherwise it is repeated.', good: '…makes the changes and updates the staging site (see #1).' },
+  { title: 'Mark parallel work with “meanwhile”', hint: 'or “at the same time”, “in parallel”; say when the branches meet again', bad: '4. The developer writes the release notes.  5. The tester runs the tests.', good: '4. The developer writes the release notes; meanwhile the tester runs the tests.  5. When both are done, the release is published.' },
   { title: 'Give the process a clear end', hint: 'the last activity or the expected result', bad: '(the text just stops)', good: '6. The developer notifies the client about the successful deployment.' },
 ];
 
@@ -393,7 +396,7 @@ function GuideDescribe() {
         <div className="p2f-ug__part p2f-ug__part--actors"><span>Actors <i>optional</i></span>The roles, e.g. “Actors: Client, Developer”.</div>
       </div>
 
-      <h3 className="p2f-report__h">Five rules</h3>
+      <h3 className="p2f-report__h">Six rules</h3>
       <div className="p2f-ug__rules">
         {GUIDE_RULES.map((rule, index) => (
           <div key={rule.title} className="p2f-ug__rule">
@@ -947,7 +950,7 @@ function App() {
   };
 
   useEffect(() => {
-    if (composerMode !== 'create') {
+    if (composerMode !== 'create' || REVIEW_DISABLED) {
       reviewAbortRef.current?.abort('cancelled');
       reviewQueuedRef.current = false;
       setPromptReview(null);
@@ -2753,7 +2756,7 @@ function App() {
                   </div>)}
                 </div>}
 
-                <div className="p2f-advice" data-tone="prompt" aria-live="polite">
+                <div className="p2f-advice" data-tone="prompt" aria-live="polite" hidden={REVIEW_DISABLED && composerMode === 'create'}>
                   <div className="p2f-advice__title"><span className={`p2f-advice__dot${isAdviceBusy ? ' is-busy' : ''}`} />{composerMode === 'manage' ? 'Check of the edit instruction' : 'Tips for the process description'}{showPromptReviewStatus && promptReviewStatusText && <span className="p2f-advice__status">· {promptReviewStatusText}</span>}{showPromptReviewStatus && canCheckNow && <button type="button" className="p2f-advice__action" onClick={() => runPromptReview(promptText.trim())}>Check now</button>}{showEditReviewStatus && editReviewStatusText && <span className="p2f-advice__status">· {editReviewStatusText}</span>}{showEditReviewStatus && canCheckEditNow && <button type="button" className="p2f-advice__action" onClick={() => runEditReview(copilotPrompt.trim())}>Check now</button>}</div>
                   {composerMode === 'manage' ?<div className="p2f-advice__muted">
                     {(editReviewStatus === 'idle' || editReviewStatus === 'waiting') && <div className="p2f-guide">
